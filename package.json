@@ -69,7 +69,11 @@
     "./package.json": "./package.json",
     "./custom-elements.json": "./custom-elements.json",
     "./readme.md": "./README.md",
-    ".": "./dist/registered.js",
+    ".": {
+      "module": "./dist/registered.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/registered.js"
+    },
     "./demo/*.md": "./demo/*.md",
     "./demo/*.js": "./demo/*.min.js",
     "./class": {
