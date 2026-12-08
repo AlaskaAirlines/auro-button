@@ -259,6 +259,26 @@ describe("auro-button", () => {
     expect(el.shadowRoot.activeElement).to.be.null;
   });
 
+  // Frameworks that set properties (React 19, Vue `.prop`) pass a quoted
+  // value through as a string, bypassing the attribute converter, so both
+  // forms must behave the same when set directly on the property.
+  for (const value of [-1, "-1"]) {
+    it(`sets the inner tabindex from ${typeof value} ${JSON.stringify(value)} set directly on the tIndex property`, async () => {
+      const el = await fixture(html`
+        <auro-button>Click Me!</auro-button>
+      `);
+
+      el.tIndex = value;
+      await elementUpdated(el);
+
+      expect(el.shadowRoot.querySelector("button")).to.have.attribute(
+        "tabindex",
+        "-1",
+      );
+      expect(el.getAttribute("tindex")).to.equal("-1");
+    });
+  }
+
   it("does not throw when focused before it first renders", () => {
     const el = document.createElement("auro-button");
 
