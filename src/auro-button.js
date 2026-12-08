@@ -246,6 +246,7 @@ export class AuroButton extends AuroElement {
        * @minimum -1
        * @maximum 2147483647
        * @category a11y
+       * @type {number | `${number}`}
        */
       tIndex: {
         type: Number,
