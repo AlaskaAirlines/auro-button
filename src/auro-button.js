@@ -40,8 +40,9 @@ const ICON_SELECTOR = "auro-icon, [auro-icon], svg, img";
  * **Key capabilities**
  * - **Variants**: `variant` sets five levels of visual emphasis, from `primary` (the main
  *   action on the page) through `secondary`, `tertiary`, and `ghost`, down to `flat` (text only).
- * - **Shapes and sizes**: `shape` sets `rounded` or `pill` for text buttons, and `circle` or
- *   `square` for an icon or short text, such as a count; `size` sets five sizes (`xs`–`xl`).
+ * - **Shapes and sizes**: `shape` sets `rounded` or `pill` for text buttons, `pill-left` and
+ *   `pill-right` for two text buttons joined into one pill, and `circle` or `square` for an icon
+ *   or short text, such as a count; `size` sets five sizes (`xs`–`xl`).
  * - **Light and dark backgrounds**: `appearance="inverse"` switches to colors designed for
  *   dark backgrounds.
  * - **Loading state**: `loading` swaps the label for a loading indicator and blocks clicks
@@ -64,7 +65,7 @@ const ICON_SELECTOR = "auro-icon, [auro-icon], svg, img";
  * @csspart loader - The loading indicator shown while `loading` is set.
  * @csspart text - The element wrapping the button's label.
  * @csspart contentWrapper - The element wrapping all of the button's content. It's hidden, but still takes up space, while the button is loading.
- * @cssprop {Color} --ds-auro-button-border-color - Border color of a `secondary` button, and of the thin outer edge of the focus ring on a `primary` button. Other variants don't show a border.
+ * @cssprop {Color} --ds-auro-button-border-color - Border color of `primary` and `secondary` buttons, and of the focus ring's outer edge on `primary`, `tertiary`, and `ghost` buttons. The `flat` variant doesn't use it.
  * @cssprop {Color} --ds-auro-button-border-inset-color - Color of the inner ring shown when the button has focus.
  * @cssprop {Color} --ds-auro-button-container-color - Background color of the button. The `flat` variant doesn't use it.
  * @cssprop {Color} --ds-auro-button-container-image - Color of a layer painted over the background color, which hides it. When you change `--ds-auro-button-container-color`, set this to the same value. The `flat` and `tertiary` variants don't use it.
@@ -168,8 +169,8 @@ export class AuroButton extends AuroElement {
       },
 
       /**
-       * Sets the button's shape. Use `rounded` (the default) or `pill` for buttons with a text label, and `circle` or `square` for an icon (an `<auro-icon>`, an `<svg>`, or an `<img>`) or short text, such as a count. When an icon is slotted, `circle` and `square` buttons show only the icon and visually hide any text beside it, so they need an accessible name from the `ariaLabel` slot or the `aria-label` attribute unless that hidden text says what the button does.
-       * @type {"rounded" | "pill" | "circle" | "square"}
+       * Sets the button's shape. Use `rounded` (the default) or `pill` for buttons with a text label, `pill-left` and `pill-right` for two text buttons placed side by side as one pill (`pill-left` rounds only the left end and `pill-right` only the right end), and `circle` or `square` for an icon (an `<auro-icon>`, an `<svg>`, or an `<img>`) or short text, such as a count. When an icon is slotted, `circle` and `square` buttons show only the icon and visually hide any text beside it, so they need an accessible name from the `ariaLabel` slot or the `aria-label` attribute unless that hidden text says what the button does.
+       * @type {"rounded" | "pill" | "pill-left" | "pill-right" | "circle" | "square"}
        * @default "rounded"
        * @category ui
        */

@@ -794,6 +794,46 @@ describe("auro-button", () => {
 
       expect(textSlot.classList.contains("body-default")).to.be.true;
     });
+
+    for (const shape of ["pill-left", "pill-right"]) {
+      it(`renders ${shape} as an oblong text shape`, async () => {
+        const el = await fixture(html`
+          <auro-button shape=${shape} size="sm">Grid</auro-button>
+        `);
+
+        const wrapper = el.shadowRoot.querySelector(".wrapper");
+        const textSlot = el.shadowRoot.querySelector(".textSlot");
+
+        expect(wrapper.classList.contains(`shape-${shape}-sm`)).to.be.true;
+        expect(textSlot.classList.contains("body-sm")).to.be.true;
+        expect(el.iconOnly).to.be.false;
+      });
+    }
+
+    it("rounds only the outer end of pill-left and pill-right", async () => {
+      const el = await fixture(html`
+        <div style="display: inline-flex">
+          <auro-button shape="pill-left">Grid</auro-button>
+          <auro-button shape="pill-right">List</auro-button>
+        </div>
+      `);
+      const [left, right] = el.querySelectorAll("auro-button");
+      await Promise.all([left.updateComplete, right.updateComplete]);
+
+      const style = (button) =>
+        getComputedStyle(button.shadowRoot.querySelector(".wrapper"));
+      const l = style(left);
+      const r = style(right);
+
+      expect(Number.parseFloat(l.borderTopLeftRadius)).to.be.greaterThan(0);
+      expect(Number.parseFloat(l.borderBottomLeftRadius)).to.be.greaterThan(0);
+      expect(Number.parseFloat(l.borderTopRightRadius)).to.equal(0);
+      expect(Number.parseFloat(l.borderBottomRightRadius)).to.equal(0);
+      expect(Number.parseFloat(r.borderTopLeftRadius)).to.equal(0);
+      expect(Number.parseFloat(r.borderBottomLeftRadius)).to.equal(0);
+      expect(Number.parseFloat(r.borderTopRightRadius)).to.be.greaterThan(0);
+      expect(Number.parseFloat(r.borderBottomRightRadius)).to.be.greaterThan(0);
+    });
   });
 
   describe("icon-only shapes with a slotted svg", () => {
