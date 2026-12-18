@@ -10,8 +10,9 @@ Auro interfaces.
 **Key capabilities**
 - **Variants**: `variant` sets five levels of visual emphasis, from `primary` (the main
   action on the page) through `secondary`, `tertiary`, and `ghost`, down to `flat` (text only).
-- **Shapes and sizes**: `shape` sets `rounded` or `pill` for text buttons, and `circle` or
-  `square` for an icon or short text, such as a count; `size` sets five sizes (`xs`–`xl`).
+- **Shapes and sizes**: `shape` sets `rounded` or `pill` for text buttons, `pill-left` and
+  `pill-right` for two text buttons joined into one pill, and `circle` or `square` for an icon
+  or short text, such as a count; `size` sets five sizes (`xs`–`xl`).
 - **Light and dark backgrounds**: `appearance="inverse"` switches to colors designed for
   dark backgrounds.
 - **Loading state**: `loading` swaps the label for a loading indicator and blocks clicks
@@ -24,24 +25,24 @@ Auro interfaces.
 
 ### Properties and attributes
 
-| Properties     | Attributes  | Modifiers | Type                                                        | Default      | Category | Relevant when | Range         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------- | ----------- | --------- | ----------------------------------------------------------- | ------------ | -------- | ------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| appearance     | appearance  |           | "default" \| "inverse"                                      | `default`    | ui       |               |               | Sets the component's colors for the background it sits on. Use `inverse` on dark backgrounds and `default` on light ones.                                                                                                                                                                                                                                                                                                                                                   |
-| disabled       | disabled    |           | boolean                                                     | `false`      | ui       |               |               | Turns the button off. A disabled button is shown in a muted style and can't be clicked or reached with the keyboard.                                                                                                                                                                                                                                                                                                                                                        |
-| fluid          | fluid       |           | boolean                                                     | `false`      | ui       |               |               | Stretches the button to fill the full width of its container.                                                                                                                                                                                                                                                                                                                                                                                                               |
-| loading        | loading     |           | boolean                                                     | `false`      | ui       |               |               | Shows a loading indicator in place of the label and blocks clicks until it's turned off. The button keeps its width, so the layout doesn't shift. Use the `ariaLabel.loading` slot to tell screen reader users what's happening.                                                                                                                                                                                                                                            |
-| shape          | shape       |           | "rounded" \| "pill" \| "circle" \| "square"                 | `rounded`    | ui       |               |               | Sets the button's shape. Use `rounded` (the default) or `pill` for buttons with a text label, and `circle` or `square` for an icon (an `<auro-icon>`, an `<svg>`, or an `<img>`) or short text, such as a count. When an icon is slotted, `circle` and `square` buttons show only the icon and visually hide any text beside it, so they need an accessible name from the `ariaLabel` slot or the `aria-label` attribute unless that hidden text says what the button does. |
-| size           | size        |           | "xs" \| "sm" \| "md" \| "lg" \| "xl"                        | `md`         | ui       |               |               | Sets the button's size, from `xs` (smallest) to `xl` (largest). Size controls the button's height, padding, and label text size.                                                                                                                                                                                                                                                                                                                                            |
-| title          | title       |           | string                                                      |              | ui       |               |               | Sets the tooltip text the browser shows when a mouse pointer rests on the button, such as more detail about what the button does (the `title` attribute). Keyboard and touch users never see it, so don't use it for essential information.                                                                                                                                                                                                                                 |
-| variant        | variant     |           | "primary" \| "secondary" \| "tertiary" \| "ghost" \| "flat" | `primary`    | ui       |               |               | Sets the button's visual emphasis. Use `primary` for the single most important action in a view, `secondary` for supporting actions, and `tertiary`, `ghost`, or `flat` for progressively quieter actions. `flat` shows only the label, with no background or border. A flat button with a `rounded` or `pill` shape doesn't currently show a focus ring, so use `flat` only with `circle` or `square`.                                                                     |
-| onDark         | ondark      |           | boolean                                                     | `false`      | ui       |               |               | Deprecated: Use `appearance="inverse"` instead.<br>Switches the component to colors designed for dark backgrounds.                                                                                                                                                                                                                                                                                                                                                          |
-| autofocus      | autofocus   |           | boolean                                                     | `false`      | behavior |               |               | Moves keyboard focus to the button when the page loads. Use sparingly: moving focus without warning can disorient keyboard and screen reader users.                                                                                                                                                                                                                                                                                                                         |
-| static         | static      |           | boolean                                                     | `false`      | behavior |               |               | Displays the button's styling without any button behavior. A static button can't be focused, doesn't submit a native `<form>`, and isn't announced as a button by screen readers. When the button sits inside another clickable element, such as a linked card, use a static button. Give that element an accessible name, because a name set on a static button isn't reliably read.                                                                                       |
-| type           | type        |           | "submit" \| "reset" \| "button"                             |              | behavior |               |               | Sets what the button does in a form. `submit` submits the form the button is placed in, whether it's a native `<form>` or an `<auro-form>`, and `reset` resets the fields of an `<auro-form>` but has no effect in a native `<form>`. When the button runs its own action, leave it unset or use `button`.                                                                                                                                                                  |
-| tIndex         | tindex      |           | number \| `${number}`                                       |              | a11y     | `!static`     | -1–2147483647 | Sets the button's position in the keyboard tab order (the inner element's `tabindex`). Use `-1` to remove the button from the tab order. Ignored when `static` is set.                                                                                                                                                                                                                                                                                                      |
-| loadingText    | loadingtext |           | string                                                      | `Loading...` | a11y     | `loading`     |               | Deprecated: Use `slot="ariaLabel.loading"` instead.<br>Sets the text screen readers announce while the button is loading.                                                                                                                                                                                                                                                                                                                                                   |
-| tabindex       | tabindex    |           | string                                                      |              | a11y     | `!static`     |               | Deprecated: Use `tIndex` instead.<br>Sets the button's position in the keyboard tab order. Set it as a property, with a leading `.` in Lit templates, because a `tabindex` attribute on the host element can add a second tab stop.                                                                                                                                                                                                                                         |
-| formAssociated |             | readonly  | boolean                                                     |              |          |               |               | Checks whether the button can take part in a form. It always returns true, which turns on form association for `auro-button`.                                                                                                                                                                                                                                                                                                                                               |
+| Properties     | Attributes  | Modifiers | Type                                                                       | Default      | Category | Relevant when | Range         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ----------- | --------- | -------------------------------------------------------------------------- | ------------ | -------- | ------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| appearance     | appearance  |           | "default" \| "inverse"                                                     | `default`    | ui       |               |               | Sets the component's colors for the background it sits on. Use `inverse` on dark backgrounds and `default` on light ones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| disabled       | disabled    |           | boolean                                                                    | `false`      | ui       |               |               | Turns the button off. A disabled button is shown in a muted style and can't be clicked or reached with the keyboard.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| fluid          | fluid       |           | boolean                                                                    | `false`      | ui       |               |               | Stretches the button to fill the full width of its container.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| loading        | loading     |           | boolean                                                                    | `false`      | ui       |               |               | Shows a loading indicator in place of the label and blocks clicks until it's turned off. The button keeps its width, so the layout doesn't shift. Use the `ariaLabel.loading` slot to tell screen reader users what's happening.                                                                                                                                                                                                                                                                                                                                                                                                          |
+| shape          | shape       |           | "rounded" \| "pill" \| "pill-left" \| "pill-right" \| "circle" \| "square" | `rounded`    | ui       |               |               | Sets the button's shape. Use `rounded` (the default) or `pill` for buttons with a text label, `pill-left` and `pill-right` for two text buttons placed side by side as one pill (`pill-left` rounds only the left end and `pill-right` only the right end), and `circle` or `square` for an icon (an `<auro-icon>`, an `<svg>`, or an `<img>`) or short text, such as a count. When an icon is slotted, `circle` and `square` buttons show only the icon and visually hide any text beside it, so they need an accessible name from the `ariaLabel` slot or the `aria-label` attribute unless that hidden text says what the button does. |
+| size           | size        |           | "xs" \| "sm" \| "md" \| "lg" \| "xl"                                       | `md`         | ui       |               |               | Sets the button's size, from `xs` (smallest) to `xl` (largest). Size controls the button's height, padding, and label text size.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| title          | title       |           | string                                                                     |              | ui       |               |               | Sets the tooltip text the browser shows when a mouse pointer rests on the button, such as more detail about what the button does (the `title` attribute). Keyboard and touch users never see it, so don't use it for essential information.                                                                                                                                                                                                                                                                                                                                                                                               |
+| variant        | variant     |           | "primary" \| "secondary" \| "tertiary" \| "ghost" \| "flat"                | `primary`    | ui       |               |               | Sets the button's visual emphasis. Use `primary` for the single most important action in a view, `secondary` for supporting actions, and `tertiary`, `ghost`, or `flat` for progressively quieter actions. `flat` shows only the label, with no background or border. A flat button with a `rounded` or `pill` shape doesn't currently show a focus ring, so use `flat` only with `circle` or `square`.                                                                                                                                                                                                                                   |
+| onDark         | ondark      |           | boolean                                                                    | `false`      | ui       |               |               | Deprecated: Use `appearance="inverse"` instead.<br>Switches the component to colors designed for dark backgrounds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| autofocus      | autofocus   |           | boolean                                                                    | `false`      | behavior |               |               | Moves keyboard focus to the button when the page loads. Use sparingly: moving focus without warning can disorient keyboard and screen reader users.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| static         | static      |           | boolean                                                                    | `false`      | behavior |               |               | Displays the button's styling without any button behavior. A static button can't be focused, doesn't submit a native `<form>`, and isn't announced as a button by screen readers. When the button sits inside another clickable element, such as a linked card, use a static button. Give that element an accessible name, because a name set on a static button isn't reliably read.                                                                                                                                                                                                                                                     |
+| type           | type        |           | "submit" \| "reset" \| "button"                                            |              | behavior |               |               | Sets what the button does in a form. `submit` submits the form the button is placed in, whether it's a native `<form>` or an `<auro-form>`, and `reset` resets the fields of an `<auro-form>` but has no effect in a native `<form>`. When the button runs its own action, leave it unset or use `button`.                                                                                                                                                                                                                                                                                                                                |
+| tIndex         | tindex      |           | number \| `${number}`                                                      |              | a11y     | `!static`     | -1–2147483647 | Sets the button's position in the keyboard tab order (the inner element's `tabindex`). Use `-1` to remove the button from the tab order. Ignored when `static` is set.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| loadingText    | loadingtext |           | string                                                                     | `Loading...` | a11y     | `loading`     |               | Deprecated: Use `slot="ariaLabel.loading"` instead.<br>Sets the text screen readers announce while the button is loading.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| tabindex       | tabindex    |           | string                                                                     |              | a11y     | `!static`     |               | Deprecated: Use `tIndex` instead.<br>Sets the button's position in the keyboard tab order. Set it as a property, with a leading `.` in Lit templates, because a `tabindex` attribute on the host element can add a second tab stop.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| formAssociated |             | readonly  | boolean                                                                    |              |          |               |               | Checks whether the button can take part in a form. It always returns true, which turns on form association for `auro-button`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### Methods
 
@@ -71,13 +72,15 @@ Auro interfaces.
 
 | Name                                | Description                                                                                                                                                                                          |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| --ds-auro-button-border-color       | Border color of a `secondary` button, and of the thin outer edge of the focus ring on a `primary` button. Other variants don't show a border.                                                        |
+| --ds-auro-button-border-color       | Border color of `primary` and `secondary` buttons, and of the focus ring's outer edge on `primary`, `tertiary`, and `ghost` buttons. The `flat` variant doesn't use it.                              |
 | --ds-auro-button-border-inset-color | Color of the inner ring shown when the button has focus.                                                                                                                                             |
 | --ds-auro-button-container-color    | Background color of the button. The `flat` variant doesn't use it.                                                                                                                                   |
 | --ds-auro-button-container-image    | Color of a layer painted over the background color, which hides it. When you change `--ds-auro-button-container-color`, set this to the same value. The `flat` and `tertiary` variants don't use it. |
 | --ds-auro-button-loader-color       | Color of the loading indicator.                                                                                                                                                                      |
 | --ds-auro-button-text-color         | Color of the button's label text. The `flat` variant doesn't use it.                                                                                                                                 |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -94,7 +97,6 @@ Auro interfaces.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary"&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary"&gt;Tertiary&lt;/auro-button&gt;
@@ -167,7 +169,6 @@ On dark backgrounds, set `appearance="inverse"` to switch to colors designed for
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/inverse.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/inverse.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button appearance="inverse"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary" appearance="inverse"&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary" appearance="inverse"&gt;Tertiary&lt;/auro-button&gt;
@@ -234,7 +235,6 @@ Use the `disabled` attribute to turn the button off. A disabled button is shown 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/disabled.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/disabled.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button disabled&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary" disabled&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary" disabled&gt;Tertiary&lt;/auro-button&gt;
@@ -254,7 +254,6 @@ Use the `disabled` attribute to turn the button off. A disabled button is shown 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/disabled-inverse.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/disabled-inverse.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button disabled appearance="inverse"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary" disabled appearance="inverse"&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary" disabled appearance="inverse"&gt;Tertiary&lt;/auro-button&gt;
@@ -285,7 +284,7 @@ A static button renders a `<span>`, where screen readers don't reliably read an 
 <br><br>
 <auro-button static shape="pill">
 <auro-icon category="interface" name="home-filled" customColor></auro-icon>
-    Static pill with icon
+  Static pill with icon
 </auro-button>
 <auro-button static shape="circle">
 <auro-icon category="interface" name="home-filled" customColor></auro-icon>
@@ -299,7 +298,6 @@ A static button renders a `<span>`, where screen readers don't reliably read an 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/static.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/static.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button static&gt;Static primary button&lt;/auro-button&gt;
 &lt;auro-button static variant="secondary"&gt;Static secondary button&lt;/auro-button&gt;
 &lt;auro-button static variant="tertiary"&gt;Static tertiary button&lt;/auro-button&gt;
@@ -336,7 +334,6 @@ A static button renders a `<span>`, where screen readers don't reliably read an 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/static-inverse.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/static-inverse.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button static appearance="inverse"&gt;Static primary button&lt;/auro-button&gt;
 &lt;auro-button static variant="secondary" appearance="inverse"&gt;Static secondary button&lt;/auro-button&gt;
 &lt;auro-button static variant="tertiary" appearance="inverse"&gt;Static tertiary button&lt;/auro-button&gt;</code></pre>
@@ -361,7 +358,6 @@ Use the `size` attribute to set the button's height, padding, and label text siz
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/size.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/size.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button size="xs"&gt;Extra small&lt;/auro-button&gt;
 &lt;auro-button size="sm"&gt;Small&lt;/auro-button&gt;
 &lt;auro-button size="md"&gt;Medium&lt;/auro-button&gt;
@@ -372,9 +368,9 @@ Use the `size` attribute to set the button's height, padding, and label text siz
 
 ### Shape
 
-Use the `shape` attribute to set the button's outline: `rounded` (the default), `pill`, `circle`, or `square`.
+Use the `shape` attribute to set the button's outline: `rounded` (the default), `pill`, `pill-left`, `pill-right`, `circle`, or `square`.
 
-Use `rounded` or `pill` for buttons with a text label. They grow to fit their content.
+Use `rounded` or `pill` for buttons with a text label. They grow to fit their content. `pill-left` and `pill-right` are text shapes too; see [Pill left and pill right](#pill-left-and-pill-right).
 
 Use `circle` or `square` for a single icon or for short text, such as a count. These shapes always have equal width and height. Text shows only when no icon is slotted; otherwise, only the icon shows. An `<auro-icon>`, `<svg>`, or `<img>` counts as an icon whether it's slotted directly or wrapped in another element. The button sizes a slotted icon to the icon size and fills an `<svg>` with the button's text color, but it can't resize an icon inside a wrapper or recolor an `<img>`, so slot the icon directly. Because an icon or a number alone doesn't say what the button does, give these buttons an accessible name with the `ariaLabel` slot or the `aria-label` attribute. A static button is the exception; see [Static](#static).
 
@@ -394,7 +390,6 @@ Use `circle` or `square` for a single icon or for short text, such as a count. T
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-rounded.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-rounded.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="rounded" size="xl"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="rounded" size="lg"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="rounded" size="md"&gt;Primary&lt;/auro-button&gt;
@@ -422,7 +417,6 @@ Use `<auro-icon>` for the icon in this pattern. A `circle` or `square` button si
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/toggled-text.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/toggled-text.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="circle" id="toggledTextElem"&gt;
   &lt;span&gt;Back to top&lt;/span&gt;
   &lt;auro-icon customColor category="interface" name="arrow-up"&gt;&lt;/auro-icon&gt;
@@ -430,7 +424,6 @@ Use `<auro-icon>` for the icon in this pattern. A `circle` or `square` button si
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/toggled-text.js) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/toggled-text.js -->
-
 <pre class="language-js"><code class="language-js">export function toggledTextExample() {
   const toggledTextElem = document.querySelector("#toggledTextElem");
 &#10;  // Track hover and focus separately so the label stays visible while either is active
@@ -477,12 +470,37 @@ Use `<auro-icon>` for the icon in this pattern. A `circle` or `square` button si
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-pill.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-pill.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="pill" size="xl"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="pill" size="lg"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="pill" size="md"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="pill" size="sm"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button shape="pill" size="xs"&gt;Primary&lt;/auro-button&gt;</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
+</auro-accordion>
+
+#### Pill left and pill right
+
+To join two text buttons into one pill, such as a two-option view switch, place a `pill-left` button directly before a `pill-right` button in a container with `display: flex` or `display: inline-flex`, so no gap appears between them. `pill-left` rounds only the left end and `pill-right` only the right end. Give both buttons the same `size`.
+
+If the pair switches between options, mark the selected one, for example with a different `variant` and `aria-pressed`, so the choice is clear both visually and to screen readers.
+
+<div class="exampleWrapper">
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/shape-pill-left-right.html) -->
+<!-- The below content is automatically added from ./../apiExamples/shape-pill-left-right.html -->
+<div role="group" aria-label="View" style="display: inline-flex">
+<auro-button shape="pill-left" variant="primary" aria-pressed="true">Grid</auro-button>
+<auro-button shape="pill-right" variant="secondary" aria-pressed="false">List</auro-button>
+</div>
+<!-- AURO-GENERATED-CONTENT:END -->
+</div>
+<auro-accordion alignRight>
+<span slot="trigger">See code</span>
+<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-pill-left-right.html) -->
+<!-- The below code snippet is automatically added from ./../apiExamples/shape-pill-left-right.html -->
+<pre class="language-html"><code class="language-html">&lt;div role="group" aria-label="View" style="display: inline-flex"&gt;
+  &lt;auro-button shape="pill-left" variant="primary" aria-pressed="true"&gt;Grid&lt;/auro-button&gt;
+  &lt;auro-button shape="pill-right" variant="secondary" aria-pressed="false"&gt;List&lt;/auro-button&gt;
+&lt;/div&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
@@ -517,7 +535,6 @@ Use `<auro-icon>` for the icon in this pattern. A `circle` or `square` button si
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-circle.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-circle.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="circle" size="xl"&gt;
   &lt;span slot="ariaLabel"&gt;Go to the home page&lt;/span&gt;
   &lt;auro-icon customColor category="interface" name="home-filled"&gt;&lt;/auro-icon&gt;
@@ -550,23 +567,23 @@ Use short text, such as a count, in place of an icon, and describe the button in
 <!-- The below content is automatically added from ./../apiExamples/shape-circle-text.html -->
 <auro-button shape="circle" size="xl">
 <span slot="ariaLabel">View cart, 1 item</span>
-    1
+  1
 </auro-button>
 <auro-button shape="circle" size="lg">
 <span slot="ariaLabel">View cart, 1 item</span>
-    1
+  1
 </auro-button>
 <auro-button shape="circle" size="md">
 <span slot="ariaLabel">View cart, 1 item</span>
-    1
+  1
 </auro-button>
 <auro-button shape="circle" size="sm">
 <span slot="ariaLabel">View cart, 1 item</span>
-    1
+  1
 </auro-button>
 <auro-button shape="circle" size="xs">
 <span slot="ariaLabel">View cart, 1 item</span>
-    1
+  1
 </auro-button>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -574,7 +591,6 @@ Use short text, such as a count, in place of an icon, and describe the button in
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-circle-text.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-circle-text.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="circle" size="xl"&gt;
   &lt;span slot="ariaLabel"&gt;View cart, 1 item&lt;/span&gt;
   1
@@ -641,7 +657,6 @@ To use your own graphic in place of an Auro icon, put an `<svg>` directly in the
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-circle-svg.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-circle-svg.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="circle" size="xl"&gt;
   &lt;span slot="ariaLabel"&gt;Add a passenger&lt;/span&gt;
   &lt;svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"&gt;
@@ -706,7 +721,6 @@ To use your own graphic in place of an Auro icon, put an `<svg>` directly in the
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-square.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/shape-square.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button shape="square" size="xl"&gt;
   &lt;span slot="ariaLabel"&gt;Go to the home page&lt;/span&gt;
   &lt;auro-icon customColor category="interface" name="home-filled"&gt;&lt;/auro-icon&gt;
@@ -753,7 +767,6 @@ Use the `variant` attribute to set the button's visual emphasis. Use `primary` (
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/variant.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/variant.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button variant="primary"&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary"&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary"&gt;Tertiary&lt;/auro-button&gt;
@@ -782,7 +795,6 @@ Use the `fluid` attribute to stretch the button to fill the full width of its co
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/fluid.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/fluid.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button fluid&gt;Primary&lt;/auro-button&gt;
 &lt;auro-button variant="secondary" fluid&gt;Secondary&lt;/auro-button&gt;
 &lt;auro-button variant="tertiary" fluid&gt;Tertiary&lt;/auro-button&gt;
@@ -809,7 +821,6 @@ When a button that shows text on hover and focus is right-aligned, it grows and 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/right-align.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/right-align.html -->
-
 <pre class="language-html"><code class="language-html">&lt;div style="display: flex; justify-content: flex-end; align-items: center; width: 100%"&gt;
   &lt;auro-button shape="circle" id="rightAlignElem"&gt;
     &lt;span&gt;Back to top&lt;/span&gt;
@@ -819,7 +830,6 @@ When a button that shows text on hover and focus is right-aligned, it grows and 
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/right-align.js) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/right-align.js -->
-
 <pre class="language-js"><code class="language-js">export function roundedRightAlignExample() {
   const rightAlignElem = document.querySelector("#rightAlignElem");
 &#10;  // Track hover and focus separately so the label stays visible while either is active
@@ -859,19 +869,19 @@ While work is in progress, such as after a form is submitted, use the `loading` 
 <!-- The below content is automatically added from ./../apiExamples/loading.html -->
 <auro-button loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Primary
+  Primary
 </auro-button>
 <auro-button variant="secondary" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Secondary
+  Secondary
 </auro-button>
 <auro-button variant="tertiary" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Tertiary
+  Tertiary
 </auro-button>
 <auro-button variant="ghost" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Ghost
+  Ghost
 </auro-button>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -879,7 +889,6 @@ While work is in progress, such as after a form is submitted, use the `loading` 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/loading.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/loading.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button loading&gt;
   &lt;span slot="ariaLabel.loading"&gt;Saving your changes&lt;/span&gt;
   Primary
@@ -903,19 +912,19 @@ While work is in progress, such as after a form is submitted, use the `loading` 
 <!-- The below content is automatically added from ./../apiExamples/loading-inverse.html -->
 <auro-button appearance="inverse" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Primary
+  Primary
 </auro-button>
 <auro-button variant="secondary" appearance="inverse" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Secondary
+  Secondary
 </auro-button>
 <auro-button variant="tertiary" appearance="inverse" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Tertiary
+  Tertiary
 </auro-button>
 <auro-button variant="ghost" appearance="inverse" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Ghost
+  Ghost
 </auro-button>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -923,7 +932,6 @@ While work is in progress, such as after a form is submitted, use the `loading` 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/loading-inverse.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/loading-inverse.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button appearance="inverse" loading&gt;
   &lt;span slot="ariaLabel.loading"&gt;Saving your changes&lt;/span&gt;
   Primary
@@ -970,7 +978,6 @@ To show an icon from the Auro icons library, put an `<auro-icon>` in the button 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/icon.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/icon.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button&gt;
   &lt;span&gt;Activate Wi-Fi&lt;/span&gt;
   &lt;auro-icon customColor category="in-flight" name="wifi"&gt;&lt;/auro-icon&gt;
@@ -997,11 +1004,11 @@ Use the `ariaLabel` slot to give screen reader users a more descriptive name tha
 <!-- The below content is automatically added from ./../apiExamples/aria-label.html -->
 <auro-button>
 <span slot="ariaLabel">Pay for your trip</span>
-    Pay
+  Pay
 </auro-button>
 <auro-button loading>
 <span slot="ariaLabel.loading">Paying for your trip</span>
-    Pay
+  Pay
 </auro-button>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1009,7 +1016,6 @@ Use the `ariaLabel` slot to give screen reader users a more descriptive name tha
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/aria-label.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/aria-label.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button&gt;
   &lt;span slot="ariaLabel"&gt;Pay for your trip&lt;/span&gt;
   Pay
@@ -1031,17 +1037,17 @@ Set `aria-labelledby` to the ID of another element whose text names the button. 
 <span id="button-label" class="util_displayHiddenVisually">Pay for your trip</span>
 <auro-button aria-labelledby="button-label">Pay</auro-button>
 <style>
-    .util_displayHiddenVisually {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
+  .util_displayHiddenVisually {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 </style>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1049,7 +1055,6 @@ Set `aria-labelledby` to the ID of another element whose text names the button. 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/aria-labeledby.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/aria-labeledby.html -->
-
 <pre class="language-html"><code class="language-html">&lt;span id="button-label" class="util_displayHiddenVisually"&gt;Pay for your trip&lt;/span&gt;
 &lt;auro-button aria-labelledby="button-label"&gt;Pay&lt;/auro-button&gt;
 &#10;&lt;style&gt;
@@ -1079,12 +1084,12 @@ The `button` part is the inner `<button>` element (a `<span>` when `static` is s
 <!-- The below content is automatically added from ./../apiExamples/part_button.html -->
 <auro-button id="part-button-example">Primary</auro-button>
 <style>
-    #part-button-example::part(button) {
-      background-color: white;
-      background-image: none;
-      color: #333;
-      border: 1px solid #119933
-    }
+  #part-button-example::part(button) {
+    background-color: white;
+    background-image: none;
+    color: #333;
+    border: 1px solid #119933
+  }
 </style>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1092,7 +1097,6 @@ The `button` part is the inner `<button>` element (a `<span>` when `static` is s
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/part_button.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/part_button.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button id="part-button-example"&gt;Primary&lt;/auro-button&gt;
 &lt;style&gt;
   #part-button-example::part(button) {
@@ -1114,12 +1118,12 @@ The `contentWrapper` part is the element wrapping all of the button's content. I
 <!-- The below content is automatically added from ./../apiExamples/part_content-wrapper.html -->
 <auro-button id="part-content-wrapper-example">Primary</auro-button>
 <style>
-    #part-content-wrapper-example::part(contentWrapper) {
-      background-color: white;
-      background-image: none;
-      color: #333;
-      border: 1px solid #119933
-    }
+  #part-content-wrapper-example::part(contentWrapper) {
+    background-color: white;
+    background-image: none;
+    color: #333;
+    border: 1px solid #119933
+  }
 </style>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1127,7 +1131,6 @@ The `contentWrapper` part is the element wrapping all of the button's content. I
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/part_content-wrapper.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/part_content-wrapper.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button id="part-content-wrapper-example"&gt;Primary&lt;/auro-button&gt;
 &lt;style&gt;
   #part-content-wrapper-example::part(contentWrapper) {
@@ -1149,12 +1152,12 @@ The `text` part is the element wrapping the button's label.
 <!-- The below content is automatically added from ./../apiExamples/part_text.html -->
 <auro-button id="part-text-example">Primary</auro-button>
 <style>
-    #part-text-example::part(text) {
-      background-color: white;
-      background-image: none;
-      color: #333;
-      border: 1px solid #119933
-    }
+  #part-text-example::part(text) {
+    background-color: white;
+    background-image: none;
+    color: #333;
+    border: 1px solid #119933
+  }
 </style>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1162,7 +1165,6 @@ The `text` part is the element wrapping the button's label.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/part_text.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/part_text.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button id="part-text-example"&gt;Primary&lt;/auro-button&gt;
 &lt;style&gt;
   #part-text-example::part(text) {
@@ -1184,15 +1186,15 @@ The `loader` part is the loading indicator shown while `loading` is set.
 <!-- The below content is automatically added from ./../apiExamples/part_loader.html -->
 <auro-button id="part-loader-example" loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-    Primary
+  Primary
 </auro-button>
 <style>
-    #part-loader-example::part(loader) {
-      background-color: white;
-      background-image: none;
-      color: #333;
-      border: 1px solid #119933
-    }
+  #part-loader-example::part(loader) {
+    background-color: white;
+    background-image: none;
+    color: #333;
+    border: 1px solid #119933
+  }
 </style>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -1200,7 +1202,6 @@ The `loader` part is the loading indicator shown while `loading` is set.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/part_loader.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/part_loader.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button id="part-loader-example" loading&gt;
   &lt;span slot="ariaLabel.loading"&gt;Saving your changes&lt;/span&gt;
   Primary
@@ -1232,7 +1233,6 @@ To run your own code when people click the button, listen for its `click` event,
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/pass-function.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/pass-function.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-button onclick="alert('You clicked me!');"&gt;Primary&lt;/auro-button&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -1248,14 +1248,14 @@ Don't set `disabled` and `loading` on the same button. A loading button is alrea
 <p><strong>Don't:</strong> set <code>disabled</code> and <code>loading</code> on the same button.</p>
 <auro-button loading disabled>
 <span slot="ariaLabel.loading">Saving your changes</span>
-      Primary
+    Primary
 </auro-button>
 </auro-alert>
 <auro-alert type="success" noIcon style="padding-top: 5px;">
 <p><strong>Do:</strong> set only <code>loading</code>.</p>
 <auro-button loading>
 <span slot="ariaLabel.loading">Saving your changes</span>
-      Primary
+    Primary
 </auro-button>
 </auro-alert>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -1264,7 +1264,6 @@ Don't set `disabled` and `loading` on the same button. A loading button is alrea
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/do-and-dont.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/do-and-dont.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-alert type="error" noIcon&gt;
   &lt;p&gt;&lt;strong&gt;Don't:&lt;/strong&gt; set &lt;code&gt;disabled&lt;/code&gt; and &lt;code&gt;loading&lt;/code&gt; on the same button.&lt;/p&gt;
   &lt;auro-button loading disabled&gt;
@@ -1289,7 +1288,6 @@ To restyle the button, change the values of these custom properties.
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-button-border-color: var(--ds-advanced-color-button-primary-border, #{v.$ds-advanced-color-button-primary-border});
@@ -1299,4 +1297,5 @@ To restyle the button, change the values of these custom properties.
   --ds-auro-button-loader-color: var(--ds-advanced-color-button-primary-text, #{v.$ds-advanced-color-button-primary-text});
   --ds-auro-button-text-color: var(--ds-advanced-color-button-primary-text, #{v.$ds-advanced-color-button-primary-text});
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
