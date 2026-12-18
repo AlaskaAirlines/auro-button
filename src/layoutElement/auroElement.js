@@ -30,8 +30,8 @@ export class AuroElement extends LitElement {
       },
 
       /**
-       * Sets the component's shape. Use `rounded` or `pill` for a text label, and `circle` or `square` for an icon or short text, such as a count. Each component sets its own default; `auro-button` uses `rounded`.
-       * @type {"rounded" | "pill" | "circle" | "square"}
+       * Sets the component's shape. Use `rounded` or `pill` for a text label, `pill-left` and `pill-right` for two text labels joined into one pill, and `circle` or `square` for an icon or short text, such as a count. Each component sets its own default; `auro-button` uses `rounded`.
+       * @type {"rounded" | "pill" | "pill-left" | "pill-right" | "circle" | "square"}
        * @category ui
        */
       shape: {

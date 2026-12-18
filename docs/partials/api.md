@@ -120,9 +120,9 @@ Use the `size` attribute to set the button's height, padding, and label text siz
 
 ### Shape
 
-Use the `shape` attribute to set the button's outline: `rounded` (the default), `pill`, `circle`, or `square`.
+Use the `shape` attribute to set the button's outline: `rounded` (the default), `pill`, `pill-left`, `pill-right`, `circle`, or `square`.
 
-Use `rounded` or `pill` for buttons with a text label. They grow to fit their content.
+Use `rounded` or `pill` for buttons with a text label. They grow to fit their content. `pill-left` and `pill-right` are text shapes too; see [Pill left and pill right](#pill-left-and-pill-right).
 
 Use `circle` or `square` for a single icon or for short text, such as a count. These shapes always have equal width and height. Text shows only when no icon is slotted; otherwise, only the icon shows. An `<auro-icon>`, `<svg>`, or `<img>` counts as an icon whether it's slotted directly or wrapped in another element. The button sizes a slotted icon to the icon size and fills an `<svg>` with the button's text color, but it can't resize an icon inside a wrapper or recolor an `<img>`, so slot the icon directly. Because an icon or a number alone doesn't say what the button does, give these buttons an accessible name with the `ariaLabel` slot or the `aria-label` attribute. A static button is the exception; see [Static](#static).
 
@@ -174,6 +174,25 @@ Use `<auro-icon>` for the icon in this pattern. A `circle` or `square` button si
   <span slot="trigger">See code</span>
 
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-pill.html) -->
+<!-- AURO-GENERATED-CONTENT:END -->
+
+</auro-accordion>
+
+#### Pill left and pill right
+
+To join two text buttons into one pill, such as a two-option view switch, place a `pill-left` button directly before a `pill-right` button in a container with `display: flex` or `display: inline-flex`, so no gap appears between them. `pill-left` rounds only the left end and `pill-right` only the right end. Give both buttons the same `size`.
+
+If the pair switches between options, mark the selected one, for example with a different `variant` and `aria-pressed`, so the choice is clear both visually and to screen readers.
+
+<div class="exampleWrapper">
+  <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/shape-pill-left-right.html) -->
+  <!-- AURO-GENERATED-CONTENT:END -->
+</div>
+
+<auro-accordion alignRight>
+  <span slot="trigger">See code</span>
+
+<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/shape-pill-left-right.html) -->
 <!-- AURO-GENERATED-CONTENT:END -->
 
 </auro-accordion>
